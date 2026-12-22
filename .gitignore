@@ -1,0 +1,16 @@
+node_modules/
+frontend/dist/
+frontend/.env.local
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/outputs/*
+!backend/outputs/.gitkeep
+.DS_Store
+Thumbs.db
+.vscode/
