@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Upload } from "lucide-react";
+import { Aperture, FileImage, Film, Image, Upload } from "lucide-react";
 
 interface UploadCardProps {
   icon: ReactNode;
@@ -30,9 +30,27 @@ export function UploadCard({ icon }: UploadCardProps) {
           </span>
         </label>
 
-        <p className="mt-1 text-center text-[11px] text-white/40">
-          PNG · JPG · WEBP · GIF
-        </p>
+        <div
+          className="mt-3 flex flex-wrap items-center justify-center gap-2"
+          aria-label="Formats pris en charge"
+        >
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
+            <FileImage size={13} aria-hidden="true" />
+            PNG
+          </span>
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
+            <Image size={13} aria-hidden="true" />
+            JPG
+          </span>
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
+            <Aperture size={13} aria-hidden="true" />
+            WEBP
+          </span>
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
+            <Film size={13} aria-hidden="true" />
+            GIF
+          </span>
+        </div>
       </div>
     </section>
   );
