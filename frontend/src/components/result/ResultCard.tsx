@@ -2,7 +2,7 @@ import { Download, Sparkles } from "lucide-react";
 
 export function ResultCard() {
   return (
-    <section className="glass-panel flex h-full min-h-[34rem] flex-col rounded-3xl p-5 text-left sm:p-7">
+    <section className="glass-panel flex h-full min-h-80 flex-col rounded-3xl p-5 text-left sm:p-7">
       <div className="flex items-center gap-3 text-sm font-medium text-white/85">
         <Sparkles size={20} className="text-white/60" />
         Résultat
