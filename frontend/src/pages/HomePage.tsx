@@ -4,15 +4,7 @@ import { ResultCard } from "../components/result/ResultCard";
 
 export default function HomePage() {
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-[#171b1d] px-5 py-8 sm:px-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_20%,rgba(130,158,163,0.28),transparent_42%),radial-gradient(ellipse_at_82%_75%,rgba(91,116,121,0.24),transparent_44%),linear-gradient(135deg,#20282b,#111719)]" />
-        <div className="absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-slate-300/10 blur-[100px]" />
-        <div className="absolute -right-20 top-10 h-96 w-96 rounded-full bg-cyan-100/10 blur-[120px]" />
-      </div>
+    <main className="app-shell px-5 py-8 sm:px-8">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
         <a
           href="/"
