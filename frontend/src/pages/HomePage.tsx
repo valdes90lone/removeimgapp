@@ -27,6 +27,7 @@ export default function HomePage() {
           À propos
         </a>
       </header>
+
       <section className="mx-auto flex w-full max-w-5xl flex-col items-center pb-12 pt-16 text-center sm:pt-24">
         <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/65">
           <Sparkles size={14} /> Suppression d'arrière-plan
