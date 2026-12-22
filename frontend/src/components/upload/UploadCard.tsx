@@ -7,7 +7,7 @@ interface UploadCardProps {
 
 export function UploadCard({ icon }: UploadCardProps) {
   return (
-    <section className="card glass-panel min-h-80 text-left">
+    <section className="card glass-panel h-full min-h-[34rem] text-left">
       <div className="card-body p-5 sm:p-7">
         <h2 className="card-title gap-3 text-sm font-medium text-white/85">
           <span className="text-white/60">{icon}</span>

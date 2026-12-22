@@ -70,11 +70,11 @@ export default function HomePage() {
         >
           Importez une image ou un GIF. RemoveImgApp s'occupe du reste.
         </p>
-        <div className="mt-12 grid w-full grid-cols-1 gap-5 md:grid-cols-2">
-          <div data-reveal>
+        <div className="mt-12 grid w-full grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+          <div data-reveal className="h-full">
             <UploadCard icon={<ImagePlus size={20} />} />
           </div>
-          <div data-reveal>
+          <div data-reveal className="h-full">
             <ResultCard />
           </div>
         </div>
