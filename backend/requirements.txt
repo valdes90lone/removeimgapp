@@ -1,0 +1,5 @@
+Flask>=3.1,<4
+Flask-Cors>=5,<6
+Pillow>=11,<13
+rembg[cpu]>=2.0.60
+python-dotenv>=1.0,<2
