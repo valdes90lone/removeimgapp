@@ -69,8 +69,8 @@ input {
   min-height: 100vh;
   background-color: #101517;
   background-image:
-    linear-gradient(115deg, rgb(8 12 14 / 78%), rgb(10 15 17 / 64%)),
-    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85");
+  linear-gradient(115deg, rgb(8 12 14 / 40%), rgb(10 15 17 / 30%)),
+  url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
