@@ -34,20 +34,20 @@ export function UploadCard({ icon }: UploadCardProps) {
           className="mt-3 flex flex-wrap items-center justify-center gap-2"
           aria-label="Formats pris en charge"
         >
-          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
-            <FileImage size={13} aria-hidden="true" />
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[13px] text-white/65">
+            <FileImage size={20} aria-hidden="true" />
             PNG
           </span>
-          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
-            <Image size={13} aria-hidden="true" />
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[13px] text-white/65">
+            <Image size={20} aria-hidden="true" />
             JPG
           </span>
-          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
-            <Aperture size={13} aria-hidden="true" />
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[13px] text-white/65">
+            <Aperture size={20} aria-hidden="true" />
             WEBP
           </span>
-          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[11px] text-white/65">
-            <Film size={13} aria-hidden="true" />
+          <span className="badge badge-outline gap-1.5 border-white/15 px-3 py-3 text-[13px] text-white/65">
+            <Film size={20} aria-hidden="true" />
             GIF
           </span>
         </div>
