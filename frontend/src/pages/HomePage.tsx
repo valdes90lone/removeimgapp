@@ -1,10 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import ScrollReveal from "scrollreveal";
 import { ImagePlus, Sparkles } from "lucide-react";
 import { UploadCard } from "../components/upload/UploadCard";
 import { ResultCard } from "../components/result/ResultCard";
+import { deletebackground } from "../services/mediaService";
+import type { ProcessingStatus } from "../types/media";
 
 export default function HomePage() {
+  const [imageObject, setImageObject] = useState<File | undefined>(undefined);
+  const [display, setDisplay] = useState<string | null>(null);
+  console.log(display);
+  const [status, setStatus] = useState<ProcessingStatus>("idle")
+  
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      setImageObject(event.target.files[0]);
+    }
+  };
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
@@ -29,6 +42,22 @@ export default function HomePage() {
       reveal.destroy();
     };
   }, []);
+  useEffect(() => {
+    async function callServer() {
+      const result = await deletebackground(imageObject as File);
+      if (result !== undefined) {
+        const url = URL.createObjectURL(result);
+        setDisplay(url);
+        setStatus("idle")
+      }
+    }
+
+    if (imageObject) {
+      callServer();
+      setStatus("processing")
+    }
+    
+  }, [imageObject]);
 
   return (
     <main className="app-shell px-5 py-8 sm:px-8">
@@ -50,7 +79,7 @@ export default function HomePage() {
         </a>
       </header>
 
-      <section className="mx-auto flex w-full max-w-5xl flex-col items-center pb-12 pt-10 text-center sm:pt-24">
+      <section className="mx-auto flex w-full max-w-5xl flex-col items-center pb-8 pt-8 text-center sm:pt-24">
         <span
           data-reveal
           className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/65"
@@ -70,12 +99,16 @@ export default function HomePage() {
         >
           Importez une image ou un GIF. RemoveImgApp s'occupe du reste.
         </p>
-        <div className="mt-12 grid w-full grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+        <div className="mt-12 grid w-full grid-cols-1 items-stretch gap-10 md:grid-cols-2">
           <div data-reveal className="h-full">
-            <UploadCard icon={<ImagePlus size={20} />} />
+            <UploadCard
+              icon={<ImagePlus size={20} />}
+              value={imageObject}
+              onInputChange={handleInputChange}
+            />
           </div>
           <div data-reveal className="h-full">
-            <ResultCard />
+            <ResultCard display={display} processing={status}/>
           </div>
         </div>
       </section>

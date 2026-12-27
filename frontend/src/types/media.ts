@@ -17,4 +17,4 @@ export interface ProcessedMedia {
   format: "png" | "gif";
   previewUrl: string;
 }
-export type ProcessingStatus = "idle" | "selected" | "processing" | "success" | "error";
+export type ProcessingStatus = "idle" | "processing";

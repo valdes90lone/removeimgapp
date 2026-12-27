@@ -3,9 +3,11 @@ import { Aperture, FileImage, Film, Image, Upload } from "lucide-react";
 
 interface UploadCardProps {
   icon: ReactNode;
+  onInputChange: (v: any) => void;
+  value: any;
 }
 
-export function UploadCard({ icon }: UploadCardProps) {
+export function UploadCard({ icon, onInputChange, value }: UploadCardProps) {
   return (
     <section className="card glass-panel h-full min-h-80 text-left">
       <div className="card-body p-5 sm:p-7">
@@ -24,7 +26,9 @@ export function UploadCard({ icon }: UploadCardProps) {
             className="sr-only"
             type="file"
             accept="image/png,image/jpeg,image/webp,image/gif"
+            onChange={(e) => onInputChange(e)}
           />
+
           <span className="btn btn-sm btn-glass mt-6 px-5 text-xs">
             Parcourir les fichiers
           </span>
