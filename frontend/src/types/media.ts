@@ -1,5 +1,6 @@
 export type SupportedImageFormat = "jpg" | "jpeg" | "png" | "webp" | "gif";
 export type MediaKind = "image" | "gif";
+
 export interface SelectedMedia {
   file: File;
   name: string;
@@ -11,10 +12,12 @@ export interface SelectedMedia {
   height?: number;
   frameCount?: number;
 }
+
 export interface ProcessedMedia {
   blob: Blob;
   name: string;
   format: "png" | "gif";
   previewUrl: string;
 }
-export type ProcessingStatus = "idle" | "processing";
+
+export type ProcessingStatus = "idle" | "processing" | "success" | "error";
