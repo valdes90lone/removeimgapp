@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { ChangeEvent } from "react";
 import ScrollReveal from "scrollreveal";
 import { ImagePlus, Sparkles } from "lucide-react";
 import { UploadCard } from "../components/upload/UploadCard";
@@ -15,7 +16,7 @@ export default function HomePage() {
   const [status, setStatus] = useState<ProcessingStatus>("idle");
   const [error, setError] = useState<string | null>(null);
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
 
