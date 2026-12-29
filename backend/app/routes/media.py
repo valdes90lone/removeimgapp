@@ -1,6 +1,7 @@
 """HTTP endpoint for background removal."""
 
 import logging
+from pathlib import Path
 
 from flask import Blueprint, current_app, jsonify, request, send_from_directory
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -31,12 +32,15 @@ def remove_background():
             message=validation["message"],
         ), validation["status"]
 
+    output_path = None
     try:
         output_name = remove(
             validation["format"],
             uploaded_file,
             current_app.config["OUTPUT_FOLDER"],
         )
+        output_path = Path(current_app.config["OUTPUT_FOLDER"]) / output_name
+
         response = send_from_directory(
             current_app.config["OUTPUT_FOLDER"],
             output_name,
@@ -44,9 +48,14 @@ def remove_background():
             download_name=output_name,
         )
         response.headers["Cache-Control"] = "no-store"
+
+        # Remove the generated file after Flask has finished streaming it.
+        response.call_on_close(lambda: output_path.unlink(missing_ok=True))
         return response
 
     except Exception:
+        if output_path is not None:
+            output_path.unlink(missing_ok=True)
         logger.exception("Échec de la suppression de l'arrière-plan.")
         return jsonify(
             status="error",
@@ -57,8 +66,9 @@ def remove_background():
 
 @media_bp.app_errorhandler(RequestEntityTooLarge)
 def handle_file_too_large(error):
+    max_size = current_app.config["MAX_CONTENT_LENGTH"] // (1024 * 1024)
     return jsonify(
         status="error",
         code="FILE_TOO_LARGE",
-        message="Le fichier est trop volumineux. La taille maximale autorisée est de 10 Mo.",
+        message=f"Le fichier est trop volumineux. La taille maximale autorisée est de {max_size} Mo.",
     ), 413
