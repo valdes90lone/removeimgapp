@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from config import Config
 from .routes.health import health_bp
@@ -24,7 +24,7 @@ def create_app() -> Flask:
 
     @app.errorhandler(404)
     def handle_not_found(error):
-        if not __import__("flask").request.path.startswith("/api/"):
+        if not request.path.startswith("/api/"):
             return error
         return jsonify(
             status="error",
