@@ -3,28 +3,48 @@ import ScrollReveal from "scrollreveal";
 import { ImagePlus, Sparkles } from "lucide-react";
 import { UploadCard } from "../components/upload/UploadCard";
 import { ResultCard } from "../components/result/ResultCard";
-import { deletebackground } from "../services/mediaService";
+import { removeBackground } from "../services/mediaService";
 import type { ProcessingStatus } from "../types/media";
 
-export default function HomePage() {
-  const [imageObject, setImageObject] = useState<File | undefined>(undefined);
-  const [display, setDisplay] = useState<string | null>(null);
-  console.log(display);
-  const [status, setStatus] = useState<ProcessingStatus>("idle")
-  
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      setImageObject(event.target.files[0]);
-    }
-  };
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+export default function HomePage() {
+  const [imageObject, setImageObject] = useState<File | undefined>();
+  const [display, setDisplay] = useState<string | null>(null);
+  const [status, setStatus] = useState<ProcessingStatus>("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+
+    if (!file) return;
+
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      setError("Format non pris en charge. Choisissez un fichier PNG, JPG, WEBP ou GIF.");
+      setStatus("error");
+      setImageObject(undefined);
+      setDisplay(null);
       return;
     }
 
-    const reveal = ScrollReveal();
+    if (file.size > MAX_FILE_SIZE) {
+      setError("Le fichier est trop volumineux. La taille maximale autorisée est de 10 Mo.");
+      setStatus("error");
+      setImageObject(undefined);
+      setDisplay(null);
+      return;
+    }
 
+    setError(null);
+    setImageObject(file);
+  };
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const reveal = ScrollReveal();
     reveal.reveal("[data-reveal]", {
       origin: "bottom",
       distance: "28px",
@@ -38,26 +58,47 @@ export default function HomePage() {
       viewFactor: 0.12,
     });
 
-    return () => {
-      reveal.destroy();
-    };
+    return () => reveal.destroy();
   }, []);
+
   useEffect(() => {
-    async function callServer() {
-      const result = await deletebackground(imageObject as File);
-      if (result !== undefined) {
-        const url = URL.createObjectURL(result);
-        setDisplay(url);
-        setStatus("idle")
+    if (!imageObject) return;
+
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
+
+    async function processFile() {
+      setStatus("processing");
+      setError(null);
+      setDisplay(null);
+
+      try {
+        const result = await removeBackground(imageObject, controller.signal);
+        objectUrl = URL.createObjectURL(result);
+        setDisplay(objectUrl);
+        setStatus("success");
+      } catch (cause) {
+        if (cause instanceof DOMException && cause.name === "AbortError") return;
+
+        setError(
+          cause instanceof Error
+            ? cause.message
+            : "Une erreur inattendue est survenue. Veuillez réessayer.",
+        );
+        setStatus("error");
       }
     }
 
-    if (imageObject) {
-      callServer();
-      setStatus("processing")
-    }
-    
+    void processFile();
+
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
   }, [imageObject]);
+
+  const isGif = imageObject?.type === "image/gif";
+  const downloadName = isGif ? "removeimgapp-sans-fond.gif" : "removeimgapp-sans-fond.png";
 
   return (
     <main className="app-shell px-5 py-8 sm:px-8">
@@ -65,10 +106,7 @@ export default function HomePage() {
         data-reveal
         className="mx-auto flex w-full max-w-6xl items-center justify-between"
       >
-        <a
-          href="/"
-          className="text-sm font-semibold tracking-[0.22em] text-white/90"
-        >
+        <a href="/" className="text-sm font-semibold tracking-[0.22em] text-white/90">
           REMOVEIMGAPP
         </a>
         <a
@@ -90,8 +128,7 @@ export default function HomePage() {
           data-reveal
           className="max-w-3xl text-3xl font-normal leading-tight tracking-tight text-white sm:text-5xl"
         >
-          Un fond propre.{" "}
-          <span className="text-white/55">En quelques secondes.</span>
+          Un fond propre. <span className="text-white/55">En quelques secondes.</span>
         </h1>
         <p
           data-reveal
@@ -99,6 +136,7 @@ export default function HomePage() {
         >
           Importez une image ou un GIF. RemoveImgApp s'occupe du reste.
         </p>
+
         <div className="mt-12 grid w-full grid-cols-1 items-stretch gap-10 md:grid-cols-2">
           <div data-reveal className="h-full">
             <UploadCard
@@ -108,7 +146,12 @@ export default function HomePage() {
             />
           </div>
           <div data-reveal className="h-full">
-            <ResultCard display={display} processing={status}/>
+            <ResultCard
+              display={display}
+              processing={status}
+              error={error}
+              downloadName={downloadName}
+            />
           </div>
         </div>
       </section>
